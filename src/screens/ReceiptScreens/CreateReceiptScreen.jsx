@@ -321,9 +321,9 @@ const CreateReceiptScreen = ({ navigation, route }) => {
     }
 
 
-    let carindata = isLastVehiclePrint ? lastVehiclePrintData.carindata : "";
+    // let carindata = isLastVehiclePrint ? lastVehiclePrintData.carindata : "";
 
-    if (!isLastVehiclePrint) {
+    // if (!isLastVehiclePrint) {
     // let vehicleRate = parseInt(fixedVehicleRateObject.vehicle_rate);
     let vehicleRate = parseInt(fixedVehicleRateObject?.vehicle_rate);
     let vehicleId = parseInt(id);
@@ -375,26 +375,29 @@ const CreateReceiptScreen = ({ navigation, route }) => {
     );
 
       }
-    }
+    // }
 
       // console.log(carindata, 'carindatacarindatacarindatacarindata');
       
     if(carindata.status){
-      if (!isLastVehiclePrint) {
-        setLastVehiclePrintData({
-          carindata,
-          gstPrice,
-          vehicleNumber,
-          printTime: currentTime.toISOString(),
-        });
-      }
+      // if (!isLastVehiclePrint) {
+      //   setLastVehiclePrintData({
+      //     carindata,
+      //     gstPrice,
+      //     vehicleNumber,
+      //     printTime: currentTime.toISOString(),
+      //   });
+      // }
 
+      // console.log((carindata?.data?.td_vehicle_in?.serial_no).toString(), 'llllllllllllll');
+      
       /// Utsab M H
          if (getBlePermission && device_Type_Check == "M") {
 
         var payloadHeader = "";
         let payloadFooter = "";
         let receipt_number = (carindata?.data?.td_vehicle_in?.receipt_number).toString().slice(-5);
+        var bill_number = (carindata?.data?.td_vehicle_in?.serial_no).toString();
         // For Scanner
         const receiptNoObj = carindata?.data?.td_vehicle_in?.receipt_number;
 
@@ -500,6 +503,19 @@ const CreateReceiptScreen = ({ navigation, route }) => {
       //   [`RECEIPT NO : ${receipt_number +'.'}${loginData?.user?.userdata?.msg[0].receipt_no}`],
       //   {}
       // );
+
+      await BluetoothEscposPrinter.printColumn(
+      [10, 1, 19],
+      [
+        BluetoothEscposPrinter.ALIGN.LEFT,
+        BluetoothEscposPrinter.ALIGN.CENTER,
+        BluetoothEscposPrinter.ALIGN.RIGHT,
+      ],
+      //@ts-ignore
+      ["Bill NO", ":", `${bill_number}`],
+      {},
+      )
+
       await BluetoothEscposPrinter.printColumn(
       [19, 1, 9],
       [
@@ -549,7 +565,7 @@ const CreateReceiptScreen = ({ navigation, route }) => {
         BluetoothEscposPrinter.ALIGN.CENTER,
         BluetoothEscposPrinter.ALIGN.RIGHT,
       ],
-      ["YS SERVICE CHARGES (including 18% GST)", ":", `${(Number(gstPrice?.totalPrice) + Number(gstList?.other_charges)).toFixed(2)}`],
+      ["YS SERVICE CHARGES (incl. 18% GST)", ":", `${(Number(gstPrice?.totalPrice) + Number(gstList?.other_charges)).toFixed(2)}`],
       {},
       )
 
@@ -623,9 +639,8 @@ const CreateReceiptScreen = ({ navigation, route }) => {
 
         let payloadHeader = "";
         let payloadFooter = "";
-        let receipt_number = (carindata?.data?.td_vehicle_in?.receipt_number)
-        .toString()
-        .slice(-5);
+        let receipt_number = (carindata?.data?.td_vehicle_in?.receipt_number).toString().slice(-5);
+        var bill_number = (carindata?.data?.td_vehicle_in?.serial_no).toString();
           // For Scanner
         const receiptNoObj = carindata?.data?.td_vehicle_in?.receipt_number;
         // let advanceAmount = "";
@@ -713,6 +728,7 @@ const CreateReceiptScreen = ({ navigation, route }) => {
         
         `[L]<font size='normal'>IN TIME : [R]${formatDateTime(printTime)}</font>\n` +
         `[C]-------------------------------\n` +
+        `[L]<font size='normal'>BILL NO : [R] ${bill_number}</font>\n` +
         `[L]<font size='normal'>RECEIPT NO : [R] ${receipt_number +'.'}${loginData?.user?.userdata?.msg[0].receipt_no}</font>\n` +
 
 
@@ -994,14 +1010,14 @@ const CreateReceiptScreen = ({ navigation, route }) => {
             {/* <Button title="Test Printer" onPress={printreciept} /> */}
           </View>
 
-          <View style={{ marginTop: normalize(12), marginHorizontal: normalize(10) }}>
+          {/* <View style={{ marginTop: normalize(12), marginHorizontal: normalize(10) }}>
             <CustomButton.GoButton
               title={"Last Vehicle Print"}
               disabled={!lastVehiclePrintData || loading}
               onAction={() => handleCreateReceipt(true)}
               style={{ flex: 1 }}
             />
-          </View>
+          </View> */}
         </View>
       </ScrollView>
     </View>

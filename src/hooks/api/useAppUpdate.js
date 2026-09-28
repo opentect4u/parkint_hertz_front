@@ -9,11 +9,11 @@ function useAppUpdate() {
                 device_mode: ["D", "R"]
             })
             .then(res => {
-                console.log("res - carIn - useCarIn", res.data);
+                // console.log(["D", "R"], "res - carIn - useCarIn__", res.data);
                 resolve(res.data);
             })
             .catch(err => {
-                console.error("res - carIn - useCarIn", err);
+                console.error("res - carIn - useCarIn__", err);
                 reject(err);
             });
         });
