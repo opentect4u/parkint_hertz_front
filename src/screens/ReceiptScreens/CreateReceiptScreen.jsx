@@ -516,17 +516,17 @@ const CreateReceiptScreen = ({ navigation, route }) => {
       {},
       )
 
-      await BluetoothEscposPrinter.printColumn(
-      [19, 1, 9],
-      [
-        BluetoothEscposPrinter.ALIGN.LEFT,
-        BluetoothEscposPrinter.ALIGN.CENTER,
-        BluetoothEscposPrinter.ALIGN.RIGHT,
-      ],
-      //@ts-ignore
-      ["RECEIPT NO", ":", `${receipt_number +'.'}${loginData?.user?.userdata?.msg[0].receipt_no}`],
-      {},
-      )
+      // await BluetoothEscposPrinter.printColumn(
+      // [19, 1, 9],
+      // [
+      //   BluetoothEscposPrinter.ALIGN.LEFT,
+      //   BluetoothEscposPrinter.ALIGN.CENTER,
+      //   BluetoothEscposPrinter.ALIGN.RIGHT,
+      // ],
+      // //@ts-ignore
+      // ["RECEIPT NO", ":", `${receipt_number +'.'}${loginData?.user?.userdata?.msg[0].receipt_no}`],
+      // {},
+      // )
       
       // await BluetoothEscposPrinter.printColumn(
       //   [30],
@@ -729,7 +729,7 @@ const CreateReceiptScreen = ({ navigation, route }) => {
         `[L]<font size='normal'>IN TIME : [R]${formatDateTime(printTime)}</font>\n` +
         `[C]-------------------------------\n` +
         `[L]<font size='normal'>BILL NO : [R] ${bill_number}</font>\n` +
-        `[L]<font size='normal'>RECEIPT NO : [R] ${receipt_number +'.'}${loginData?.user?.userdata?.msg[0].receipt_no}</font>\n` +
+        // `[L]<font size='normal'>RECEIPT NO : [R] ${receipt_number +'.'}${loginData?.user?.userdata?.msg[0].receipt_no}</font>\n` +
 
 
         `[L]<font size='normal'>VEHICLE TYPE. : [R] ${type}</font>\n` +
